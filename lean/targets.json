@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092250-0688-DelabyThreeArmPermutationGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 1$ and let $c=(c_1,\\ldots,c_k)\\in\\mathbb F_3^k$ satisfy $c_j\\ne c_{j+1}$ for $1\\le j<k$. Join three paths of length $k$ at a common vertex $o$. For each arm $a\\in\\mathbb F_3$, give the edge from depth $j-1$ to depth $j$ colour $c_j+a$, using addition in $\\mathbb F_3$. For each $i\\in\\mathbb F_3$, let $\\rho_i$ interchange the endpoints of every edge of colour $i$ and fix the other vertices.\n\nLet $n=3k+1$ and $G(c)=\\langle\\rho_0,\\rho_1,\\rho_2\\rangle\\le S_n$. For every such $k$ and $c$, Delaby conjectures that the following classification holds.\n\n- If $k=2$, then $G(c)\\cong\\mathrm{PSL}_2(7)$. Every proper word of length two lies in the orbit of $(0,1)$ under a global relabelling of the colours.\n- If $k=4$ and $c$ is obtained from $(0,1,2,1)$ by a global relabelling of the colours, then $G(c)\\cong\\mathrm{PSL}_3(3)$.\n- For every other admissible pair $(k,c)$, the subgroup $G(c)$ equals $A_n$ or $S_n$ on the vertices of the tree.",
+          "title": "Delaby’s Conjecture 7.2 on permutation groups of three-arm trees",
+          "value": "The classification determines which proper edge colourings generate a symmetric or alternating group and singles out the exact colour orbits with projective special linear groups. In degree $13$, the outcome depends on the colouring as well as the number of vertices."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 1$，取 $c=(c_1,\\ldots,c_k)\\in\\mathbb F_3^k$，满足对所有 $1\\le j<k$ 都有 $c_j\\ne c_{j+1}$。将三条长度为 $k$ 的路径的一端合为中心顶点 $o$。对每条臂 $a\\in\\mathbb F_3$，把从深度 $j-1$ 到深度 $j$ 的边染成颜色 $c_j+a$，其中加法在 $\\mathbb F_3$ 中进行。对每种颜色 $i\\in\\mathbb F_3$，令 $\\rho_i$ 交换所有颜色为 $i$ 的边的两个端点，并固定其余顶点。\n\n令 $n=3k+1$，并记 $G(c)=\\langle\\rho_0,\\rho_1,\\rho_2\\rangle\\le S_n$。Delaby 猜想，对所有满足上述条件的 $k$ 和 $c$，都有如下分类。\n\n- 若 $k=2$，则 $G(c)\\cong\\mathrm{PSL}_2(7)$。每个长度为二的合法颜色序列都可由 $(0,1)$ 统一重标三种颜色得到。\n- 若 $k=4$，且 $c$ 可由 $(0,1,2,1)$ 统一重标三种颜色得到，则 $G(c)\\cong\\mathrm{PSL}_3(3)$。\n- 对其余所有满足条件的 $(k,c)$，子群 $G(c)$ 等于树的顶点集上的 $A_n$ 或 $S_n$。",
+          "title": "Delaby 猜想 7.2：三臂树生成的置换群",
+          "value": "这个分类判定哪些合法边着色生成对称群或交错群，并精确指出生成射影特殊线性群的着色轨道。在 $13$ 个顶点时，生成的群还取决于具体着色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rémi Delaby"
+        ],
+        "locator": "§7, Conjecture 7.2 and the immediately preceding construction and exceptional triples, printed p. 24 (PDF p. 24). §3, printed p. 4, defines the colour involutions.",
+        "path": "README.md",
+        "prior_credit": "Delaby posed Conjecture 7.2 and exhibited its two exceptional examples. The TrureTuring archive gives a full written classification with a parity refinement using Jones’s classification of primitive permutation groups containing a full cycle. It records separate Lean evidence for intermediate results and finite examples.",
+        "revision": "b64eaaa905d02754c20b005563321aaebbdeae9c",
+        "sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713"
+      },
+      "state": "preparing",
+      "target_digest": "dfae49efa75bf0e101a22775e58de2ddea99e42e6b3934cd9fd00dce2b8149ea"
+    }
+  }
 }
