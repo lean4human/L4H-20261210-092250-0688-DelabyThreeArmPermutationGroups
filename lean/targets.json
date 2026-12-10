@@ -24,6 +24,30 @@
           "value": "这个分类判定哪些合法边着色生成对称群或交错群，并精确指出生成射影特殊线性群的着色轨道。在 $13$ 个顶点时，生成的群还取决于具体着色。"
         }
       },
+      "review": {
+        "boundary_cases": "The construction includes a first edge. The length-one star falls under the general branch, which also covers the other colour orbits at length four.",
+        "correspondence": {
+          "conclusion": "The degree-seven case and specified degree-thirteen orbit give abstract projective special linear groups. The remaining groups equal the alternating or symmetric group on the original vertex set.",
+          "correspondence": "Label arms by offsets 0, 1 and 2, and let each zero-based index refer to the next one-based depth. Reading the first-arm swaps gives 01 and 0121 in the two examples.",
+          "definitions": "The root is none and noncentral vertices have an arm label in ZMod 3 and an index in Fin k. At a fixed depth, the swap for colour i is on arm i minus the first-arm colour.",
+          "hypotheses": "The arm length is a positive integer and the first path has a proper colouring. The consecutive-index test states exactly that adjacent edges on it differ in colour.",
+          "reviewer": "site-review-gvuHsVB9Y13uYeArNHLlYSzMJS-4DP6ebU04-T4tIkQ",
+          "scope": "The target states the positive direction of Delaby’s Conjecture 7.2. Conjecture 7.1 is the separate existence claim for geometries with specified automorphism groups.",
+          "source_statement": "Delaby v1 §7 p. 24 defines the shifted three-arm tree and poses its complete group classification as Conjecture 7.2. The colour involutions are defined in §3 p. 4."
+        },
+        "dependencies": "The frozen target imports Mathlib for the finite indices, residue classes, permutations, subgroup closure, alternating groups, special linear groups and their quotients.",
+        "domains": "Quantify over all natural k with 0 < k and functions Fin k → ZMod 3. The group acts on 3k + 1 vertices of type Option (ZMod 3 × Fin k).",
+        "evidence": {
+          "audit_sha256": "95e2f180b761a8f2f165862462e3d2ff9a79d715f2454ebb2977619ef0f7e326",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b7dcecb57edaea7f96b57a46f77d1b380aabd6d84cec67331383c7944a0dd1a"
+        },
+        "nonvacuity": "Alternating 0 and 1 gives an admissible word at every positive length. The words 01, 0121 and 0101 witness the seven-vertex, thirteen-vertex and remaining branches respectively.",
+        "preparer": "site-publication-b64eaaa905d02754c20b005563321aaebbdeae9c",
+        "reviewer": "site-review-gvuHsVB9Y13uYeArNHLlYSzMJS-4DP6ebU04-T4tIkQ",
+        "source_sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713",
+        "target_digest": "dfae49efa75bf0e101a22775e58de2ddea99e42e6b3934cd9fd00dce2b8149ea"
+      },
       "source": {
         "authors": [
           "Rémi Delaby"
@@ -34,7 +58,7 @@
         "revision": "b64eaaa905d02754c20b005563321aaebbdeae9c",
         "sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dfae49efa75bf0e101a22775e58de2ddea99e42e6b3934cd9fd00dce2b8149ea"
     }
   }

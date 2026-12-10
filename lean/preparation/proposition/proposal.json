@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 1$ and let $c=(c_1,\\ldots,c_k)\\in\\mathbb F_3^k$ satisfy $c_j\\ne c_{j+1}$ for $1\\le j<k$.",
+      "id": "domain-and-properness",
+      "lean_fragment": "∀ (k : ℕ) (c : Fin k → ZMod 3), 0 < k → delabyProper c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join three paths of length $k$ at a common vertex $o$. For each arm $a\\in\\mathbb F_3$, give the edge from depth $j-1$ to depth $j$ colour $c_j+a$, using addition in $\\mathbb F_3$.",
+      "id": "three-arm-colouring",
+      "lean_fragment": "if j.val = 0 then none\n  else some (arm, ⟨j.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le j.val 1) j.isLt⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\in\\mathbb F_3$, let $\\rho_i$ interchange the endpoints of every edge of colour $i$ and fix the other vertices.",
+      "id": "colour-involutions",
+      "lean_fragment": "(List.finRange k).foldl (fun p j =>\n    let arm := colour - c j\n    p * Equiv.swap (delabyParent arm j) (some (arm, j))) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n=3k+1$ and $G(c)=\\langle\\rho_0,\\rho_1,\\rho_2\\rangle\\le S_n$.",
+      "id": "generated-subgroup",
+      "lean_fragment": "Subgroup.closure (Set.range (delabyColourInvolution c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k=2$, then $G(c)\\cong\\mathrm{PSL}_2(7)$. Every proper word of length two lies in the orbit of $(0,1)$ under a global relabelling of the colours.",
+      "id": "degree-seven",
+      "lean_fragment": "(k = 2 → Nonempty (↥G ≃* DelabyPSL 2 7))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $k=4$ and $c$ is obtained from $(0,1,2,1)$ by a global relabelling of the colours, then $G(c)\\cong\\mathrm{PSL}_3(3)$.",
+      "id": "degree-thirteen",
+      "lean_fragment": "(exceptional13 → Nonempty (↥G ≃* DelabyPSL 3 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every other admissible pair $(k,c)$, the subgroup $G(c)$ equals $A_n$ or $S_n$ on the vertices of the tree.",
+      "id": "remaining-colourings",
+      "lean_fragment": "(k ≠ 2 → ¬ exceptional13 → G = alternatingGroup (DelabyVertex k) ∨ G = ⊤)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b64eaaa905d02754c20b005563321aaebbdeae9c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the whole positive-length classification in Lean using a rooted vertex type, one generator per colour and precise colour orbits for the two exceptions.",
+      "credit": "Rémi Delaby posed Conjecture 7.2 and exhibited its two exceptional triples in arXiv:2607.19230v1, §7 p. 24. The fixed TrureTuring archive gives a written proof using Jones’s classification and records partial Lean evidence.",
+      "motivation": "Three equal arms with cyclically shifted edge colours give a family of vertex permutation groups. Delaby asks how the length and the proper first-arm word determine the group.",
+      "statement": "Let $k\\ge 1$ and let $c=(c_1,\\ldots,c_k)\\in\\mathbb F_3^k$ satisfy $c_j\\ne c_{j+1}$ for $1\\le j<k$. Join three paths of length $k$ at a common vertex $o$. For each arm $a\\in\\mathbb F_3$, give the edge from depth $j-1$ to depth $j$ colour $c_j+a$, using addition in $\\mathbb F_3$. For each $i\\in\\mathbb F_3$, let $\\rho_i$ interchange the endpoints of every edge of colour $i$ and fix the other vertices.\n\nLet $n=3k+1$ and $G(c)=\\langle\\rho_0,\\rho_1,\\rho_2\\rangle\\le S_n$. For every such $k$ and $c$, Delaby conjectures that the following classification holds.\n\n- If $k=2$, then $G(c)\\cong\\mathrm{PSL}_2(7)$. Every proper word of length two lies in the orbit of $(0,1)$ under a global relabelling of the colours.\n- If $k=4$ and $c$ is obtained from $(0,1,2,1)$ by a global relabelling of the colours, then $G(c)\\cong\\mathrm{PSL}_3(3)$.\n- For every other admissible pair $(k,c)$, the subgroup $G(c)$ equals $A_n$ or $S_n$ on the vertices of the tree.",
+      "title": "Delaby’s Conjecture 7.2 on permutation groups of three-arm trees"
+    },
+    "zh": {
+      "contribution": "冻结目标用带中心的顶点型、按颜色定义的三个生成元和精确的例外着色轨道，在 Lean 中陈述所有正臂长和合法颜色序列的分类。",
+      "credit": "Rémi Delaby 在 arXiv:2607.19230v1 第 7 节第 24 页提出猜想 7.2，并列出两组例外置换。固定 TrureTuring 档案用 Jones 的分类给出完整书面解答，并登记部分 Lean 证据。",
+      "motivation": "将三条等长路径接到同一中心，并逐臂循环平移边的颜色，可以构造一族顶点置换群。Delaby 提问臂长与首臂合法颜色序列如何决定所生成的群。",
+      "statement": "设 $k\\ge 1$，取 $c=(c_1,\\ldots,c_k)\\in\\mathbb F_3^k$，满足对所有 $1\\le j<k$ 都有 $c_j\\ne c_{j+1}$。将三条长度为 $k$ 的路径的一端合为中心顶点 $o$。对每条臂 $a\\in\\mathbb F_3$，把从深度 $j-1$ 到深度 $j$ 的边染成颜色 $c_j+a$，其中加法在 $\\mathbb F_3$ 中进行。对每种颜色 $i\\in\\mathbb F_3$，令 $\\rho_i$ 交换所有颜色为 $i$ 的边的两个端点，并固定其余顶点。\n\n令 $n=3k+1$，并记 $G(c)=\\langle\\rho_0,\\rho_1,\\rho_2\\rangle\\le S_n$。Delaby 猜想，对所有满足上述条件的 $k$ 和 $c$，都有如下分类。\n\n- 若 $k=2$，则 $G(c)\\cong\\mathrm{PSL}_2(7)$。每个长度为二的合法颜色序列都可由 $(0,1)$ 统一重标三种颜色得到。\n- 若 $k=4$，且 $c$ 可由 $(0,1,2,1)$ 统一重标三种颜色得到，则 $G(c)\\cong\\mathrm{PSL}_3(3)$。\n- 对其余所有满足条件的 $(k,c)$，子群 $G(c)$ 等于树的顶点集上的 $A_n$ 或 $S_n$。",
+      "title": "Delaby 猜想 7.2：三臂树生成的置换群"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092250-0688-DelabyThreeArmPermutationGroups",
+  "review_scope": {
+    "boundary_cases": "The construction includes a first edge. The length-one star falls under the general branch, which also covers the other colour orbits at length four.",
+    "correspondence": {
+      "conclusion": "The degree-seven case and specified degree-thirteen orbit give abstract projective special linear groups. The remaining groups equal the alternating or symmetric group on the original vertex set.",
+      "correspondence": "Label arms by offsets 0, 1 and 2, and let each zero-based index refer to the next one-based depth. Reading the first-arm swaps gives 01 and 0121 in the two examples.",
+      "definitions": "The root is none and noncentral vertices have an arm label in ZMod 3 and an index in Fin k. At a fixed depth, the swap for colour i is on arm i minus the first-arm colour.",
+      "hypotheses": "The arm length is a positive integer and the first path has a proper colouring. The consecutive-index test states exactly that adjacent edges on it differ in colour.",
+      "reviewer": "site-review-gvuHsVB9Y13uYeArNHLlYSzMJS-4DP6ebU04-T4tIkQ",
+      "scope": "The target states the positive direction of Delaby’s Conjecture 7.2. Conjecture 7.1 is the separate existence claim for geometries with specified automorphism groups.",
+      "source_statement": "Delaby v1 §7 p. 24 defines the shifted three-arm tree and poses its complete group classification as Conjecture 7.2. The colour involutions are defined in §3 p. 4."
+    },
+    "dependencies": "The frozen target imports Mathlib for the finite indices, residue classes, permutations, subgroup closure, alternating groups, special linear groups and their quotients.",
+    "domains": "Quantify over all natural k with 0 < k and functions Fin k → ZMod 3. The group acts on 3k + 1 vertices of type Option (ZMod 3 × Fin k).",
+    "nonvacuity": "Alternating 0 and 1 gives an admissible word at every positive length. The words 01, 0121 and 0101 witness the seven-vertex, thirteen-vertex and remaining branches respectively.",
+    "preparer": "site-publication-b64eaaa905d02754c20b005563321aaebbdeae9c",
+    "reviewer": "site-review-gvuHsVB9Y13uYeArNHLlYSzMJS-4DP6ebU04-T4tIkQ",
+    "source_sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713",
+    "target_digest": "dfae49efa75bf0e101a22775e58de2ddea99e42e6b3934cd9fd00dce2b8149ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rémi Delaby"
+    ],
+    "locator": "§7, Conjecture 7.2 and the immediately preceding construction and exceptional triples, printed p. 24 (PDF p. 24). §3, printed p. 4, defines the colour involutions.",
+    "path": "README.md",
+    "prior_credit": "Delaby posed Conjecture 7.2 and exhibited its two exceptional examples. The TrureTuring archive gives a full written classification with a parity refinement using Jones’s classification of primitive permutation groups containing a full cycle. It records separate Lean evidence for intermediate results and finite examples.",
+    "revision": "b64eaaa905d02754c20b005563321aaebbdeae9c",
+    "sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713"
+  },
+  "source_digest": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713",
+  "sources": {
+    "README.md": {
+      "sha256": "0f01151cf82e7e6afe944cfae01ed78400e1dfe691bfde25221810d95eece713"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev DelabyVertex (k : ℕ) := Option (ZMod 3 × Fin k)\n\ndef delabyProper {k : ℕ} (c : Fin k → ZMod 3) : Prop :=\n  ∀ j l : Fin k, l.val = j.val + 1 → c j ≠ c l\n\ndef delabyParent {k : ℕ} (arm : ZMod 3) (j : Fin k) : DelabyVertex k :=\n  if j.val = 0 then none\n  else some (arm, ⟨j.val - 1, Nat.lt_of_le_of_lt (Nat.sub_le j.val 1) j.isLt⟩)\n\n/-- At depth j the edge of the chosen colour lies on arm colour minus c j. -/\ndef delabyColourInvolution {k : ℕ} (c : Fin k → ZMod 3) (colour : ZMod 3) :\n    Equiv.Perm (DelabyVertex k) :=\n  (List.finRange k).foldl (fun p j =>\n    let arm := colour - c j\n    p * Equiv.swap (delabyParent arm j) (some (arm, j))) 1\n\ndef delabyColourGroup {k : ℕ} (c : Fin k → ZMod 3) :\n    Subgroup (Equiv.Perm (DelabyVertex k)) :=\n  Subgroup.closure (Set.range (delabyColourInvolution c))\n\n/-- For k = 4, the orbit of the word 0121 under relabelling the colours. -/\ndef delabyDegreeThirteenColouring {k : ℕ} (c : Fin k → ZMod 3) : Prop :=\n  ∃ e : Equiv.Perm (ZMod 3), ∀ j : Fin k,\n    c j = e (if j.val = 0 then 0 else if j.val = 2 then 2 else 1)\n\nabbrev DelabyPSL (d q : ℕ) :=\n  Matrix.SpecialLinearGroup (Fin d) (ZMod q) ⧸\n    Subgroup.center (Matrix.SpecialLinearGroup (Fin d) (ZMod q))\n\n/-- Delaby's Conjecture 7.2 for all positive arm lengths and proper colour words. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (c : Fin k → ZMod 3), 0 < k → delabyProper c →\n    let G := delabyColourGroup c\n    let exceptional13 : Prop := k = 4 ∧ delabyDegreeThirteenColouring c\n    (k = 2 → Nonempty (↥G ≃* DelabyPSL 2 7)) ∧\n      (exceptional13 → Nonempty (↥G ≃* DelabyPSL 3 3)) ∧\n      (k ≠ 2 → ¬ exceptional13 → G = alternatingGroup (DelabyVertex k) ∨ G = ⊤)\n",
+    "state": "preparing",
+    "target_digest": "dfae49efa75bf0e101a22775e58de2ddea99e42e6b3934cd9fd00dce2b8149ea"
+  },
+  "target_id": "proposition"
+}
